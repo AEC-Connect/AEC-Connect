@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try AEC Connect – Live app and walkthrough</title>
+  <meta name="description" content="Use the AEC Connect web app right in your browser and watch the walkthrough video.">
+  <link rel="icon" href="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-512.png" alt="" width="32" height="32">
+        <span>AEC Connect</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav">
+        <a href="index.html">Overview</a>
+        <a href="docs.html">User guide</a>
+        <a href="app.html" aria-current="page">Try the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap section">
+      <h1>Try AEC Connect</h1>
+      <p class="section-lede">This is the live web version of AEC Connect, running inside the page. Sign in with your URI account to browse courses and see who's on shift.</p>
+
+      <div class="app-demo">
+        <div class="phone-frame">
+          <iframe
+            src="https://a-e-c-direct-4n7onl.flutterflow.app/"
+            title="AEC Connect web app"
+            loading="lazy"
+            allow="clipboard-write; fullscreen"></iframe>
+        </div>
+        <aside class="app-notes card">
+          <h2>Using the embedded app</h2>
+          <ul>
+            <li>Scroll and tap inside the phone just like on a real device.</li>
+            <li>If Google sign-in doesn't open here, your browser may be blocking pop-ups inside embedded pages. Use the button below to open the app in its own tab.</li>
+            <li>The web version doesn't show ads or push notifications. Those only work in the Android and iOS apps.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://a-e-c-direct-4n7onl.flutterflow.app/" target="_blank" rel="noopener">Open the app in a new tab</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>Walkthrough video</h2>
+      <div class="video"><iframe src="https://www.youtube.com/embed/B6IBubaxfTk?rel=0" title="AEC Connect walkthrough video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <p class="fineprint"><a href="https://www.youtube.com/watch?v=B6IBubaxfTk" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AEC Connect is a student project for CSC 305 at the University of Rhode Island. It is not an official University of Rhode Island app.</p>
+      <p><a href="index.html">Overview</a> · <a href="docs.html">User guide</a> · <a href="app.html">Try the app</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
