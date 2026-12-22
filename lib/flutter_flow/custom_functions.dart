@@ -1,3 +1,6 @@
+export '/custom_code/functions/related_match_status.dart';
+export '/custom_code/functions/parse_related_tutors.dart';
+export '/custom_code/functions/build_related_tutor_prompt.dart';
 export '/custom_code/functions/next_availability_to_date_time.dart';
 export '/custom_code/functions/name_to_initials.dart';
 export '/custom_code/functions/phone_number_to_integer.dart';
@@ -10,4 +13,5 @@ export '/custom_code/functions/format_phone_number.dart';
 export '/custom_code/functions/subject_abbreviation.dart';
 export '/custom_code/functions/abbreviation_to_subject.dart';
 export '/custom_code/functions/is_tutor_working.dart';
+export '/custom_code/functions/filter_courses_by_subject.dart';
 export '/custom_code/functions/schedule_abbreviation_for_course.dart';

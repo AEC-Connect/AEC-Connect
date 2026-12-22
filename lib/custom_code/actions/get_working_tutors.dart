@@ -20,6 +20,22 @@ Future<List<String>> getWorkingTutors(
       ? subject.trim()
       : courseCode.trim().split(' ').first;
 
+  // A course or subject that staff have closed has nobody on shift for it,
+  // even if a tutor is scheduled.
+  final db = FirebaseFirestore.instance;
+  final courseDocs = await db
+      .collection('courses')
+      .where('course_code', isEqualTo: courseCode.trim())
+      .limit(1)
+      .get();
+  if (courseDocs.docs.isNotEmpty) {
+    final course = courseDocs.docs.first.data();
+    if (course['is_open'] == false || course['is_active'] == false) return [];
+  }
+  final subjectDoc =
+      await db.collection('subjects').doc(scheduleSubject.toUpperCase()).get();
+  if (subjectDoc.exists && subjectDoc.data()?['is_open'] == false) return [];
+
   const days = [
     'Monday',
     'Tuesday',

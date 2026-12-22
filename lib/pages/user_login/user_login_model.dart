@@ -1,3 +1,4 @@
+import '/components/button2_widget.dart';
 import '/components/button_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
@@ -29,12 +30,15 @@ class UserLoginModel extends FlutterFlowModel<UserLoginWidget> {
   String? Function(BuildContext, String?)? passwordInputTextControllerValidator;
   // Model for Button.
   late ButtonModel buttonModel;
+  // Model for SsoButton.
+  late Button2Model ssoButtonModel;
 
   @override
   void initState(BuildContext context) {
     passwordInputPasswordVisibilityFocusNode = FocusNode();
     passwordInputVisibility = false;
     buttonModel = createModel(context, () => ButtonModel());
+    ssoButtonModel = createModel(context, () => Button2Model());
   }
 
   @override
@@ -46,5 +50,6 @@ class UserLoginModel extends FlutterFlowModel<UserLoginWidget> {
     passwordInputTextController?.dispose();
     passwordInputPasswordVisibilityFocusNode.dispose();
     buttonModel.dispose();
+    ssoButtonModel.dispose();
   }
 }

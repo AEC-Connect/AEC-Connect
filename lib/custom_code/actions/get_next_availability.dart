@@ -11,6 +11,24 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+// Every course card asks for its next time at once, so the tutors and their
+// availability are fetched one time and shared for a few minutes.
+Future<List<Map<String, dynamic>>>? _tutorSlotsCache;
+DateTime? _tutorSlotsFetchedAt;
+
+Future<List<Map<String, dynamic>>> _loadTutorSlots() async {
+  final tutors = await FirebaseFirestore.instance.collection('tutors').get();
+  // Fetch every tutor's availability in parallel, not one after another.
+  return Future.wait(tutors.docs.map((tutor) async {
+    final slots = await tutor.reference.collection('availability').get();
+    return <String, dynamic>{
+      'competencies': List<String>.from(
+          (tutor.data()['competencies'] as List?) ?? const []),
+      'slots': slots.docs.map((s) => s.data()).toList(),
+    };
+  }));
+}
+
 Future<String> getNextAvailability(String courseCode) async {
   if (courseCode.trim().isEmpty) {
     return 'Not scheduled';
@@ -61,26 +79,30 @@ Future<String> getNextAvailability(String courseCode) async {
   }
 
   try {
-    // Find every tutor qualified to teach this course.
-    final tutorSnapshot = await FirebaseFirestore.instance
-        .collection('tutors')
-        .where(
-          'competencies',
-          arrayContains: courseCode.trim(),
-        )
-        .get();
+    final now = DateTime.now();
+    if (_tutorSlotsCache == null ||
+        _tutorSlotsFetchedAt == null ||
+        now.difference(_tutorSlotsFetchedAt!).inMinutes >= 5) {
+      _tutorSlotsFetchedAt = now;
+      _tutorSlotsCache = _loadTutorSlots();
+    }
+    final List<Map<String, dynamic>> tutors;
+    try {
+      tutors = await _tutorSlotsCache!;
+    } catch (e) {
+      _tutorSlotsCache = null; // Try again on the next card.
+      rethrow;
+    }
 
     // Store availability times by day of the week.
     final shifts = List.generate(7, (_) => <int>[]);
 
-    // Retrieve each qualified tutor's availability.
-    for (final tutor in tutorSnapshot.docs) {
-      final availabilitySnapshot =
-          await tutor.reference.collection('availability').get();
+    // Only tutors qualified to teach this course.
+    for (final tutor in tutors) {
+      if (!(tutor['competencies'] as List<String>).contains(courseCode.trim()))
+        continue;
 
-      for (final slot in availabilitySnapshot.docs) {
-        final data = slot.data();
-
+      for (final data in tutor['slots'] as List) {
         final dayText = data['dayOfWeek']?.toString().trim().toLowerCase();
 
         final dayIndex = days.indexWhere(
@@ -101,7 +123,6 @@ Future<String> getNextAvailability(String courseCode) async {
       return 'Not scheduled';
     }
 
-    final now = DateTime.now();
     final today = now.weekday - 1;
     final nowMinutes = now.hour * 60 + now.minute;
 

@@ -25,9 +25,15 @@ class TutorsRecord extends FirestoreRecord {
   String get name => _name ?? '';
   bool hasName() => _name != null;
 
+  // "bio" field.
+  String? _bio;
+  String get bio => _bio ?? '';
+  bool hasBio() => _bio != null;
+
   void _initializeFields() {
     _competencies = getDataList(snapshotData['competencies']);
     _name = snapshotData['name'] as String?;
+    _bio = snapshotData['bio'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -64,10 +70,12 @@ class TutorsRecord extends FirestoreRecord {
 
 Map<String, dynamic> createTutorsRecordData({
   String? name,
+  String? bio,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'name': name,
+      'bio': bio,
     }.withoutNulls,
   );
 
@@ -81,12 +89,13 @@ class TutorsRecordDocumentEquality implements Equality<TutorsRecord> {
   bool equals(TutorsRecord? e1, TutorsRecord? e2) {
     const listEquality = ListEquality();
     return listEquality.equals(e1?.competencies, e2?.competencies) &&
-        e1?.name == e2?.name;
+        e1?.name == e2?.name &&
+        e1?.bio == e2?.bio;
   }
 
   @override
   int hash(TutorsRecord? e) => const ListEquality()
-      .hash([const ListEquality().hash(e?.competencies), e?.name]);
+      .hash([const ListEquality().hash(e?.competencies), e?.name, e?.bio]);
 
   @override
   bool isValidKey(Object? o) => o is TutorsRecord;

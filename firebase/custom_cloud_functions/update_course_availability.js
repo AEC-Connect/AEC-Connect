@@ -1,13 +1,21 @@
 /**
- * AEC Connect - keeps courses.has_available_tutor up to date.
+ * AEC Connect - keeps course availability up to date.
  *
  * A course is available when a tutor has an availability slot right now
  * (today, startTime <= now < endTime) for the course's subject AND the course
  * code is listed in that tutor's `competencies`.
  *
+ * Fields written on each course:
+ *   has_available_tutor      bool                 true if any tutor is available
+ *   available_tutors         List<DocumentRef>    tutors/{id} currently available
+ *   availability_updated_at  timestamp            when the above last changed
+ *
+ * Courses whose subject is closed (subjects/{abbr}.is_open == false) are
+ * always unavailable, regardless of tutors on shift.
+ *
  * Schedule (America/New_York), Mon-Thu:
  *   - every 30 min from 12:00 to 18:30
- *   - one final run at 19:00 (clears the flags once tutoring ends)
+ *   - final runs at 19:00 / 19:30 (clear the fields once tutoring ends)
  */
 const { onSchedule } = require("firebase-functions/v2/scheduler");
 const logger = require("firebase-functions/logger");
@@ -17,6 +25,7 @@ const db = admin.firestore();
 
 const TIME_ZONE = "America/New_York";
 const FIELD = "has_available_tutor";
+const TUTORS_FIELD = "available_tutors";
 const DAYS = [
   "sunday",
   "monday",
@@ -56,14 +65,33 @@ function nowInZone() {
   };
 }
 
+// Sorted list of tutor paths stored on a course (for change detection).
+function storedTutorPaths(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((ref) => (ref && typeof ref.path === "string" ? ref.path : null))
+    .filter(Boolean)
+    .sort();
+}
+
+const sameList = (a, b) =>
+  a.length === b.length && a.every((v, i) => v === b[i]);
+
 async function updateCourseAvailability() {
   const { day, minutes } = nowInZone();
 
-  const [slotSnap, tutorSnap, courseSnap] = await Promise.all([
+  const [slotSnap, tutorSnap, courseSnap, subjectSnap] = await Promise.all([
     db.collectionGroup("availability").get(),
     db.collection("tutors").get(),
     db.collection("courses").get(),
+    db.collection("subjects").get(),
   ]);
+
+  // Subjects switched off on the Classes page (doc ID = abbreviation).
+  const closedSubjects = new Set();
+  subjectSnap.forEach((doc) => {
+    if (doc.data().is_open === false) closedSubjects.add(norm(doc.id));
+  });
 
   // course code -> subject
   const subjectOf = new Map();
@@ -97,8 +125,8 @@ async function updateCourseAvailability() {
     }
   });
 
-  // Courses that currently have an available tutor.
-  const available = new Set();
+  // course code -> Map(tutor path -> tutor DocumentReference)
+  const available = new Map();
   tutorSnap.forEach((doc) => {
     const subjects = onShift.get(doc.id);
     const comps = doc.data().competencies;
@@ -107,7 +135,10 @@ async function updateCourseAvailability() {
       if (typeof c !== "string") return;
       const code = norm(c);
       const subject = subjectOf.get(code);
-      if (subject && subjects.has(subject)) available.add(code);
+      if (!subject || !subjects.has(subject)) return;
+      if (closedSubjects.has(subject)) return;
+      if (!available.has(code)) available.set(code, new Map());
+      available.get(code).set(doc.ref.path, doc.ref);
     });
   });
 
@@ -119,12 +150,22 @@ async function updateCourseAvailability() {
   const stamp = admin.firestore.FieldValue.serverTimestamp();
 
   for (const doc of courseSnap.docs) {
-    const code = norm(doc.data().course_code || "");
-    const shouldBe = available.has(code);
-    if (doc.data()[FIELD] === shouldBe) continue;
+    const data = doc.data();
+    const code = norm(data.course_code || "");
+    const tutors = available.get(code) || new Map();
+    const paths = [...tutors.keys()].sort();
+    const shouldBe = paths.length > 0;
+
+    if (
+      data[FIELD] === shouldBe &&
+      Array.isArray(data[TUTORS_FIELD]) &&
+      sameList(storedTutorPaths(data[TUTORS_FIELD]), paths)
+    )
+      continue;
 
     batch.update(doc.ref, {
       [FIELD]: shouldBe,
+      [TUTORS_FIELD]: paths.map((p) => tutors.get(p)),
       availability_updated_at: stamp,
     });
     pending++;
@@ -144,8 +185,11 @@ async function updateCourseAvailability() {
   );
 }
 
+// Shared with on_subject_changed.js so a subject toggle applies right away.
+exports.runCourseAvailabilityUpdate = updateCourseAvailability;
+
 // Mon-Thu, every 30 min from 12:00 to 19:30 (Eastern).
-// The 19:00 / 19:30 runs clear the flags once tutoring ends.
+// The 19:00 / 19:30 runs clear the fields once tutoring ends.
 // NOTE: the export name must match the Cloud Function name in FlutterFlow.
 exports.updateCourseAvailability = onSchedule(
   { schedule: "0,30 12-19 * * 1-4", timeZone: TIME_ZONE },

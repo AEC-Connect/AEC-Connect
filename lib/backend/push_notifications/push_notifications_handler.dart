@@ -120,7 +120,6 @@ class ParameterData {
 
 final parametersBuilderMap =
     <String, Future<ParameterData> Function(Map<String, dynamic>)>{
-  'DropInDashboard': ParameterData.none(),
   'TutorCompetency': (data) async => ParameterData(
         allParams: {
           'name': getParameter<String>(data, 'name'),
@@ -128,7 +127,23 @@ final parametersBuilderMap =
       ),
   'UserLogin': ParameterData.none(),
   'AccountCreation': ParameterData.none(),
+  'CoursePage': (data) async => ParameterData(
+        allParams: {
+          'courseCode': getParameter<String>(data, 'courseCode'),
+        },
+      ),
   'ProfileSetup': ParameterData.none(),
+  'CheckIn': (data) async => ParameterData(
+        allParams: {
+          'navSelected': getParameter<String>(data, 'navSelected'),
+        },
+      ),
+  'CloseOpenClasses': (data) async => ParameterData(
+        allParams: {
+          'navSelected': getParameter<String>(data, 'navSelected'),
+        },
+      ),
+  'DropInDashboard': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

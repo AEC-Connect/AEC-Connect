@@ -46,6 +46,16 @@ class CoursesRecord extends FirestoreRecord {
   bool get hasAvailableTutor => _hasAvailableTutor ?? false;
   bool hasHasAvailableTutor() => _hasAvailableTutor != null;
 
+  // "is_open" field.
+  bool? _isOpen;
+  bool get isOpen => _isOpen ?? false;
+  bool hasIsOpen() => _isOpen != null;
+
+  // "available_tutors" field.
+  List<DocumentReference>? _availableTutors;
+  List<DocumentReference> get availableTutors => _availableTutors ?? const [];
+  bool hasAvailableTutors() => _availableTutors != null;
+
   // "availability_updated_at" field.
   DateTime? _availabilityUpdatedAt;
   DateTime? get availabilityUpdatedAt => _availabilityUpdatedAt;
@@ -58,6 +68,8 @@ class CoursesRecord extends FirestoreRecord {
     _courseName = snapshotData['course_name'] as String?;
     _description = snapshotData['description'] as String?;
     _hasAvailableTutor = snapshotData['has_available_tutor'] as bool?;
+    _isOpen = snapshotData['is_open'] as bool?;
+    _availableTutors = getDataList(snapshotData['available_tutors']);
     _availabilityUpdatedAt =
         snapshotData['availability_updated_at'] as DateTime?;
   }
@@ -102,6 +114,7 @@ Map<String, dynamic> createCoursesRecordData({
   String? courseName,
   String? description,
   bool? hasAvailableTutor,
+  bool? isOpen,
   DateTime? availabilityUpdatedAt,
 }) {
   final firestoreData = mapToFirestore(
@@ -112,6 +125,7 @@ Map<String, dynamic> createCoursesRecordData({
       'course_name': courseName,
       'description': description,
       'has_available_tutor': hasAvailableTutor,
+      'is_open': isOpen,
       'availability_updated_at': availabilityUpdatedAt,
     }.withoutNulls,
   );
@@ -124,12 +138,15 @@ class CoursesRecordDocumentEquality implements Equality<CoursesRecord> {
 
   @override
   bool equals(CoursesRecord? e1, CoursesRecord? e2) {
+    const listEquality = ListEquality();
     return e1?.courseCode == e2?.courseCode &&
         e1?.subject == e2?.subject &&
         e1?.isActive == e2?.isActive &&
         e1?.courseName == e2?.courseName &&
         e1?.description == e2?.description &&
         e1?.hasAvailableTutor == e2?.hasAvailableTutor &&
+        e1?.isOpen == e2?.isOpen &&
+        listEquality.equals(e1?.availableTutors, e2?.availableTutors) &&
         e1?.availabilityUpdatedAt == e2?.availabilityUpdatedAt;
   }
 
@@ -141,6 +158,8 @@ class CoursesRecordDocumentEquality implements Equality<CoursesRecord> {
         e?.courseName,
         e?.description,
         e?.hasAvailableTutor,
+        e?.isOpen,
+        const ListEquality().hash(e?.availableTutors),
         e?.availabilityUpdatedAt
       ]);
 

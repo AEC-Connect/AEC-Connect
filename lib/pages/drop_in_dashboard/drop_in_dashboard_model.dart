@@ -1,3 +1,4 @@
+import '/components/course_card_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'drop_in_dashboard_widget.dart' show DropInDashboardWidget;
@@ -47,13 +48,23 @@ class DropInDashboardModel extends FlutterFlowModel<DropInDashboardWidget> {
   FocusNode? textFieldFocusNode;
   TextEditingController? textController;
   String? Function(BuildContext, String?)? textControllerValidator;
+  // Models for CourseCard.
+  late FlutterFlowDynamicModels<CourseCardModel> courseCardModels1;
+  // Models for CourseCard.
+  late FlutterFlowDynamicModels<CourseCardModel> courseCardModels2;
 
   @override
-  void initState(BuildContext context) {}
+  void initState(BuildContext context) {
+    courseCardModels1 = FlutterFlowDynamicModels(() => CourseCardModel());
+    courseCardModels2 = FlutterFlowDynamicModels(() => CourseCardModel());
+  }
 
   @override
   void dispose() {
     textFieldFocusNode?.dispose();
     textController?.dispose();
+
+    courseCardModels1.dispose();
+    courseCardModels2.dispose();
   }
 }

@@ -373,7 +373,8 @@ class _EmailWidgetState extends State<EmailWidget> {
                     widget.leadingIconPresent,
                     true,
                   ))
-                    widget.leadingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.leadingIcon, const SizedBox.shrink()),
                   Expanded(
                     flex: 1,
                     child: TextFormField(
@@ -481,7 +482,8 @@ class _EmailWidgetState extends State<EmailWidget> {
                     widget.trailingIconPresent,
                     false,
                   ))
-                    widget.trailingIcon!,
+                    valueOrDefault<Widget>(
+                        widget.trailingIcon, const SizedBox.shrink()),
                 ],
               ),
             ),
