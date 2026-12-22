@@ -10,18 +10,18 @@ class TutorCompetencyModel extends FlutterFlowModel<TutorCompetencyWidget> {
 
   // Model for TopBar.
   late TopBarModel topBarModel;
-  // Model for CourseChip.
-  late CourseChipModel courseChipModel;
+  // Models for CourseChip.
+  late FlutterFlowDynamicModels<CourseChipModel> courseChipModels;
 
   @override
   void initState(BuildContext context) {
     topBarModel = createModel(context, () => TopBarModel());
-    courseChipModel = createModel(context, () => CourseChipModel());
+    courseChipModels = FlutterFlowDynamicModels(() => CourseChipModel());
   }
 
   @override
   void dispose() {
     topBarModel.dispose();
-    courseChipModel.dispose();
+    courseChipModels.dispose();
   }
 }

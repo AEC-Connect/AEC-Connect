@@ -29,7 +29,7 @@ DateTime? nextAvailabilityToDateTime(String label) {
     caseSensitive: false,
   ).firstMatch(label);
 
-  // "Not scheduled", "Error retrieving availability", etc.
+  // "Not scheduled", "Error retrieving, availability", etc.
   if (match == null) return null;
 
   final hour12 = int.parse(match.group(2)!);
@@ -65,7 +65,7 @@ DateTime? nextAvailabilityToDateTime(String label) {
 
   var result = DateTime(now.year, now.month, now.day + offset, hour24, minute);
 
-  // A weekday name means the next occurrence, never one that has already passed.
+  // A weekday name, means the next occurrence, never one that has already passed.
   if (isWeekday && result.isBefore(now)) {
     result =
         DateTime(now.year, now.month, now.day + offset + 7, hour24, minute);

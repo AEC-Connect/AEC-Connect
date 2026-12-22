@@ -91,11 +91,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               : AccountCreationWidget(),
         ),
         FFRoute(
-          name: DropInDashboardWidget.routeName,
-          path: DropInDashboardWidget.routePath,
-          builder: (context, params) => DropInDashboardWidget(),
-        ),
-        FFRoute(
           name: TutorCompetencyWidget.routeName,
           path: TutorCompetencyWidget.routePath,
           builder: (context, params) => TutorCompetencyWidget(
@@ -116,9 +111,44 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => AccountCreationWidget(),
         ),
         FFRoute(
+          name: CoursePageWidget.routeName,
+          path: CoursePageWidget.routePath,
+          builder: (context, params) => CoursePageWidget(
+            courseCode: params.getParam(
+              'courseCode',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
           name: ProfileSetupWidget.routeName,
           path: ProfileSetupWidget.routePath,
           builder: (context, params) => ProfileSetupWidget(),
+        ),
+        FFRoute(
+          name: CheckInWidget.routeName,
+          path: CheckInWidget.routePath,
+          builder: (context, params) => CheckInWidget(
+            navSelected: params.getParam(
+              'navSelected',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CloseOpenClassesWidget.routeName,
+          path: CloseOpenClassesWidget.routePath,
+          builder: (context, params) => CloseOpenClassesWidget(
+            navSelected: params.getParam(
+              'navSelected',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: DropInDashboardWidget.routeName,
+          path: DropInDashboardWidget.routePath,
+          builder: (context, params) => DropInDashboardWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

@@ -5,12 +5,15 @@ import '../auth/firebase_auth/auth_util.dart';
 import '../flutter_flow/flutter_flow_util.dart';
 import 'schema/util/firestore_util.dart';
 
-import 'schema/shifts_record.dart';
 import 'schema/courses_record.dart';
 import 'schema/tutors_record.dart';
+import 'schema/shifts_record.dart';
 import 'schema/availability_record.dart';
 import 'schema/users_record.dart';
 import 'schema/scheduled_notifications_record.dart';
+import 'schema/subjects_record.dart';
+import 'schema/drop_in_analytics_record.dart';
+import 'schema/signed_in_students_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -19,49 +22,15 @@ export 'schema/index.dart';
 export 'schema/util/firestore_util.dart';
 export 'schema/util/schema_util.dart';
 
-export 'schema/shifts_record.dart';
 export 'schema/courses_record.dart';
 export 'schema/tutors_record.dart';
+export 'schema/shifts_record.dart';
 export 'schema/availability_record.dart';
 export 'schema/users_record.dart';
 export 'schema/scheduled_notifications_record.dart';
-
-/// Functions to query ShiftsRecords (as a Stream and as a Future).
-Future<int> queryShiftsRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      ShiftsRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<ShiftsRecord>> queryShiftsRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      ShiftsRecord.collection,
-      ShiftsRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<ShiftsRecord>> queryShiftsRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      ShiftsRecord.collection,
-      ShiftsRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
+export 'schema/subjects_record.dart';
+export 'schema/drop_in_analytics_record.dart';
+export 'schema/signed_in_students_record.dart';
 
 /// Functions to query CoursesRecords (as a Stream and as a Future).
 Future<int> queryCoursesRecordCount({
@@ -132,6 +101,43 @@ Future<List<TutorsRecord>> queryTutorsRecordOnce({
     queryCollectionOnce(
       TutorsRecord.collection,
       TutorsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ShiftsRecords (as a Stream and as a Future).
+Future<int> queryShiftsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ShiftsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ShiftsRecord>> queryShiftsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ShiftsRecord.collection,
+      ShiftsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ShiftsRecord>> queryShiftsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ShiftsRecord.collection,
+      ShiftsRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
@@ -251,6 +257,117 @@ Future<List<ScheduledNotificationsRecord>>
           limit: limit,
           singleRecord: singleRecord,
         );
+
+/// Functions to query SubjectsRecords (as a Stream and as a Future).
+Future<int> querySubjectsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      SubjectsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<SubjectsRecord>> querySubjectsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      SubjectsRecord.collection,
+      SubjectsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<SubjectsRecord>> querySubjectsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      SubjectsRecord.collection,
+      SubjectsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query DropInAnalyticsRecords (as a Stream and as a Future).
+Future<int> queryDropInAnalyticsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      DropInAnalyticsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<DropInAnalyticsRecord>> queryDropInAnalyticsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      DropInAnalyticsRecord.collection,
+      DropInAnalyticsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<DropInAnalyticsRecord>> queryDropInAnalyticsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      DropInAnalyticsRecord.collection,
+      DropInAnalyticsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query SignedInStudentsRecords (as a Stream and as a Future).
+Future<int> querySignedInStudentsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      SignedInStudentsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<SignedInStudentsRecord>> querySignedInStudentsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      SignedInStudentsRecord.collection,
+      SignedInStudentsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<SignedInStudentsRecord>> querySignedInStudentsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      SignedInStudentsRecord.collection,
+      SignedInStudentsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
 
 Future<int> queryCollectionCount(
   Query collection, {
