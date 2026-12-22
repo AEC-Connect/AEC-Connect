@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AEC Connect – Drop-in tutoring at URI's AEC</title>
+  <meta name="description" content="AEC Connect shows URI students which Academic Enhancement Center tutors are on shift right now.">
+  <link rel="icon" href="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-512.png" alt="" width="32" height="32">
+        <span>AEC Connect</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="docs.html">User guide</a>
+        <a href="app.html">Try the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <img class="hero-icon" src="assets/icon-512.png" alt="AEC Connect app icon" width="96" height="96">
+          <h1>AEC Connect: Drop-in Tutoring</h1>
+          <p class="lede">See which URI AEC tutors are on shift right now and get course help faster.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="docs.html">Read the user guide</a>
+            <a class="btn btn-ghost" href="#features">See the features</a>
+          </div>
+          <p class="fineprint">Android · iOS · Web &nbsp;|&nbsp; Category: Education</p>
+        </div>
+        <figure class="hero-shot shot">
+          <img src="screenshots/dashboard-course-cards.png" alt="Find Your Course list with course cards showing Currently Unavailable and Notify Me" loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="AEC Connect at a glance">
+      <div class="play-preview">
+        <img class="play-feature" src="assets/feature-graphic.png" alt="AEC Connect: find a tutor who's on shift now" width="1024" height="500">
+        <div class="play-head">
+          <img src="assets/icon-512.png" alt="AEC Connect app icon" width="72" height="72">
+          <div class="play-info">
+            <p class="play-title">AEC Connect: Drop-in Tutoring</p>
+            <p class="play-dev">CSC 305 Team · Education</p>
+          </div>
+          <a class="btn btn-primary play-cta" href="app.html">Try the app</a>
+        </div>
+        <div class="play-shots">
+          <figure class="shot phone"><img src="screenshots/store-1.png" alt="Find Your Course list with one course available now and one unavailable" loading="lazy"></figure>
+          <figure class="shot phone"><img src="screenshots/store-2.png" alt="Course page showing the tutor on shift for MTH 103" loading="lazy"></figure>
+          <figure class="shot phone"><img src="screenshots/store-3.png" alt="Three suggested tutors with related experience for MTH 101" loading="lazy"></figure>
+          <figure class="shot phone"><img src="screenshots/store-4.png" alt="Tutor profile with a short bio and subject competencies" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section">
+      <h2>What AEC Connect does</h2>
+      <p class="section-lede">The Academic Enhancement Center (Library, ground floor) runs drop-in tutoring for dozens of URI courses, but which tutors are in changes hour by hour. AEC Connect puts that schedule in your pocket.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Know before you walk over</h3>
+          <p>Every course shows <strong>Available Now</strong>, <strong>Currently Unavailable</strong> with the next opening, or <strong>Currently Closed</strong> for the day.</p>
+        </article>
+        <article class="card">
+          <h3>See who's working</h3>
+          <p>Open a course to see the tutors on shift for it, and tap a tutor to see every course they can help with.</p>
+        </article>
+        <article class="card">
+          <h3>A backup when your course isn't covered</h3>
+          <p>Ask for a tutor with related experience. You'll get on-shift tutors who teach closely related courses, with a reason for each.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="section alt">
+      <div class="wrap">
+        <h2>Main features</h2>
+        <div class="feature-rows">
+          <div class="feature-row">
+            <figure class="shot"><img src="screenshots/dashboard-course-cards.png" alt="Course cards in the Find Your Course list" loading="lazy"></figure>
+            <div>
+              <h3>Find Your Course</h3>
+              <p>Search by course code (for example <code>MTH 141</code>) or filter by subject. Each card shows the course title, its status and the next time a tutor is scheduled.</p>
+              <a href="docs.html#dashboard">How the course list works →</a>
+            </div>
+          </div>
+          <div class="feature-row reverse">
+            <figure class="shot"><img src="screenshots/course-page-on-shift.png" alt="Course page listing the tutor on shift" loading="lazy"></figure>
+            <div>
+              <h3>On shift for this course</h3>
+              <p>The course page lists the tutors working that course right now. Closed courses never show tutors, even if someone is scheduled.</p>
+              <a href="docs.html#course-page">About the course page →</a>
+            </div>
+          </div>
+          <div class="feature-row">
+            <figure class="shot"><img src="screenshots/related-tutor-results.png" alt="Andrew Teh suggested for MTH 111 with related experience in Calculus I and II" loading="lazy"></figure>
+            <div>
+              <h3>Find a Tutor with Related Experience</h3>
+              <p>When nobody covers your course, AEC Connect looks at who is on shift and suggests tutors from related courses, such as Calculus I when you need Precalculus. Each suggestion shows the course titles, a short reason and the time left on that tutor's shift.</p>
+              <a href="docs.html#related">How suggestions are chosen →</a>
+            </div>
+          </div>
+          <div class="feature-row reverse">
+            <figure class="shot"><img src="screenshots/course-card-closed.png" alt="A course card marked Currently Closed with a Notify Me button" loading="lazy"></figure>
+            <div>
+              <h3>Notify Me</h3>
+              <p>On a course that isn't available, tap <strong>Notify Me</strong> to save a reminder for that course instead of checking back yourself.</p>
+              <a href="docs.html#notify">Using Notify Me →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>Walkthrough video</h2>
+      <div class="video"><iframe src="https://www.youtube.com/embed/B6IBubaxfTk?rel=0" title="AEC Connect walkthrough video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </section>
+
+    <section class="wrap section cta">
+      <h2>New to AEC Connect?</h2>
+      <p>The user guide walks through every screen, from creating your account to getting matched with a tutor.</p>
+      <a class="btn btn-primary" href="docs.html">Open the user guide</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AEC Connect is a student project for CSC 305 at the University of Rhode Island. It is not an official University of Rhode Island app.</p>
+      <p><a href="index.html">Overview</a> · <a href="docs.html">User guide</a> · <a href="app.html">Try the app</a></p>
+    </div>
+  </footer>
+
+  <div class="lightbox" hidden><img alt=""><button class="lightbox-close" aria-label="Close">×</button></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

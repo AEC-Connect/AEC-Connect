@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User guide – AEC Connect</title>
+  <meta name="description" content="Step-by-step guide to every screen in AEC Connect, with screenshots.">
+  <link rel="icon" href="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/icon-512.png" alt="" width="32" height="32">
+        <span>AEC Connect</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav">
+        <a href="index.html">Overview</a>
+        <a href="docs.html" aria-current="page">User guide</a>
+        <a href="app.html">Try the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap docs">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#profile">Setting up your profile</a></li>
+        <li><a href="#dashboard">Find Your Course</a></li>
+        <li><a href="#course-page">The course page</a></li>
+        <li><a href="#related">Tutors with related experience</a></li>
+        <li><a href="#notify">Notify Me</a></li>
+        <li><a href="#tutors">Tutor profiles</a></li>
+        <li><a href="#ratings">Ratings</a></li>
+        <li><a href="#staff">For AEC staff</a></li>
+        <li><a href="#video">Video walkthrough</a></li>
+        <li><a href="#faq">FAQ and troubleshooting</a></li>
+      </ol>
+    </aside>
+
+    <article class="doc-body">
+      <h1>AEC Connect user guide</h1>
+      <p class="section-lede">This guide covers each screen in the order you'll meet it. Tap any screenshot to enlarge it.</p>
+
+      <section id="start" class="doc-section">
+        <h2><span class="step">1</span> Getting started</h2>
+        <p>AEC Connect runs on Android, iOS and the web. The first screen you see is <strong>Create Your Account</strong>.</p>
+        <div class="doc-split">
+          <div>
+            <h3>Create your account</h3>
+            <ol>
+              <li>Enter your <strong>URI Email Address</strong> (ending in <code>@uri.edu</code>).</li>
+              <li>Choose a <strong>Password</strong> and type it again in <strong>Confirm Password</strong>. Tap the eye icon to show or hide what you typed.</li>
+              <li>Tap <strong>Create Account</strong>. Or, under <strong>OR</strong>, tap <strong>Sign in with URI SSO</strong> to use your URI login instead.</li>
+              <li>Already have an account? Tap <strong>Log In</strong> next to "Already have an account?"</li>
+            </ol>
+            <h3>Log in</h3>
+            <p>On the log-in screen, enter the same email and password. After you log in, AEC Connect remembers you until you log out.</p>
+            <p class="note"><strong>Tip:</strong> If you see an error about your email, check that it's spelled correctly and ends in <code>@uri.edu</code>.</p>
+          </div>
+          <figure class="shot phone"><img src="screenshots/sign-up.png" alt="Create Your Account screen with URI email, password and Sign in with URI SSO" loading="lazy"><figcaption>Create Your Account</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="profile" class="doc-section">
+        <h2><span class="step">2</span> Setting up your profile</h2>
+        <div class="doc-split">
+          <div>
+            <p>The first time you sign in, AEC Connect asks for a few details so tutors know who you are.</p>
+            <ol>
+              <li>Fill in your <strong>Name</strong> and <strong>Major</strong>, and pick your year (for example Senior) from the list.</li>
+              <li>Enter your <strong>Student ID</strong> and <strong>Phone Number</strong>.</li>
+              <li>Under <strong>Courses Seeking Tutoring</strong>, type a course in <em>Enter a course…</em> and tap <strong>+</strong>. Add as many as you like; tap <strong>−</strong> on a course to remove it.</li>
+              <li>Tap <strong>Save Profile</strong>. You'll go to <strong>Find Your Course</strong>.</li>
+            </ol>
+            <p>Your profile is private: only you, and AEC staff with the right role, can see it.</p>
+            <p>To edit your details later, open your profile from the circle with your initials at the top right of Find Your Course. The <strong>Log Out</strong> button is at the bottom of the same screen.</p>
+          </div>
+          <figure class="shot phone"><img src="screenshots/profile-setup.png" alt="Profile form with name, major, year, student ID, phone and Courses Seeking Tutoring" loading="lazy"><figcaption>Profile setup</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="dashboard" class="doc-section">
+        <h2><span class="step">3</span> Find Your Course</h2>
+        <div class="doc-split">
+          <div>
+            <p>This is the home screen. It lists the courses the AEC tutors in a section called <strong>Active Tutoring Sections</strong>.</p>
+            <h3>Search and filter</h3>
+            <ul>
+              <li>Type a course code in the search bar, for example <code>MTH 141</code> or <code>CHM</code>.</li>
+              <li>Tap a subject chip (such as <strong>MTH</strong>) to show only that subject. Tap it again to clear the filter.</li>
+            </ul>
+            <h3>What each course card means</h3>
+            <dl class="status-list">
+              <dt><span class="badge ok">Available Now</span></dt>
+              <dd>At least one tutor for this course is on shift. Their names appear on the card.</dd>
+              <dt><span class="badge warn">Currently Unavailable</span></dt>
+              <dd>Nobody for this course is on shift right now. <strong>Next Available</strong> shows the next scheduled opening, such as "Tomorrow 12:00 PM".</dd>
+              <dt><span class="badge warn">Currently Closed</span></dt>
+              <dd>AEC staff have closed this course or subject for now. The card says "Check back again later".</dd>
+            </dl>
+            <p>Tap any card to open its course page.</p>
+          </div>
+          <figure class="shot phone"><img src="screenshots/dashboard-course-cards.png" alt="Active Tutoring Sections with MTH 101 and MTH 103 marked Currently Unavailable" loading="lazy"><figcaption>Course cards with the next available time</figcaption></figure>
+        </div>
+        <figure class="shot wide"><img src="screenshots/course-card-closed.png" alt="MTH 111 card marked Currently Closed with Check back again later" loading="lazy"><figcaption>A course that staff have closed</figcaption></figure>
+      </section>
+
+      <section id="course-page" class="doc-section">
+        <h2><span class="step">4</span> The course page</h2>
+        <div class="doc-split">
+          <div>
+            <p>The course page shows the course code at the top and, under <strong>On shift for this course</strong>, the name of every tutor working that course right now.</p>
+            <ul>
+              <li>If one or more names are listed, head to the AEC and ask for that tutor.</li>
+              <li>If the page says <strong>No tutor is currently on shift for this course</strong>, you'll see the <strong>Find a Tutor with Related Experience</strong> button (see the next section).</li>
+              <li>A closed course never lists tutors, even if someone is scheduled for it.</li>
+            </ul>
+            <p>Tap the back arrow at the top left to return to Find Your Course.</p>
+          </div>
+          <figure class="shot phone"><img src="screenshots/course-page-on-shift.png" alt="MTH 111 course page showing Andrew Teh on shift" loading="lazy"><figcaption>A tutor on shift for the course</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="related" class="doc-section">
+        <h2><span class="step">5</span> Find a tutor with related experience</h2>
+        <div class="doc-split">
+          <div>
+            <p>When nobody is on shift for your course, another tutor may still be able to help. For example, a tutor for <em>Calculus I</em> can usually help with <em>Precalculus</em>.</p>
+            <ol>
+              <li>On a course page with no tutor on shift, tap <strong>Find a Tutor with Related Experience</strong>.</li>
+              <li>Wait a moment while it shows <em>Looking for tutors with related experience…</em></li>
+              <li>Read the suggestions. Each card shows:
+                <ul>
+                  <li>the tutor's <strong>name</strong>,</li>
+                  <li><strong>Related Experience</strong>: the related courses they tutor, by title and code (for example "Calculus I (MTH 141)"),</li>
+                  <li>a one-line <strong>reason</strong> they can help (for example "Calculus builds directly on the concepts learned in Precalculus"),</li>
+                  <li>how much time they have <strong>left on shift</strong>.</li>
+                </ul>
+              </li>
+            </ol>
+            <h3>How suggestions are chosen</h3>
+            <p>AEC Connect first checks, at the moment you tap, which tutors are on shift and which subjects are open. It then uses Google's Gemini AI to judge which of those tutors' courses are closely related to yours, using the course titles from the URI catalog. Before showing a suggestion, the app checks that the tutor really is on shift and certified in the course named, so you won't be sent to someone who isn't there.</p>
+            <h3>Other messages you might see</h3>
+            <ul>
+              <li><strong>No tutors with related experience are on shift right now</strong>: nobody working now tutors a related course. Try <a href="#notify">Notify Me</a>.</li>
+              <li><strong>Related-tutor suggestions are temporarily unavailable</strong>: the AI didn't answer in time. Wait a moment and tap the button again.</li>
+            </ul>
+          </div>
+          <figure class="shot phone"><img src="screenshots/related-tutor-results.png" alt="MTH 111 with no tutor on shift, suggesting Andrew Teh for Calculus I and II, with a reason and time left on shift" loading="lazy"><figcaption>Suggested tutors</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="notify" class="doc-section">
+        <h2><span class="step">6</span> Notify Me</h2>
+        <div class="doc-split">
+          <div>
+            <p>Courses that are unavailable or closed have a <strong>Notify Me</strong> button.</p>
+            <ol>
+              <li>Tap <strong>Notify Me</strong> on the course card.</li>
+              <li>The first time, allow notifications when your phone asks.</li>
+              <li>AEC Connect saves a reminder for that course on your account.</li>
+            </ol>
+            <p class="note">You need to be logged in to use Notify Me.</p>
+          </div>
+          <figure class="shot phone"><img src="screenshots/course-card-closed.png" alt="Notify Me button on a closed course card" loading="lazy"><figcaption>The Notify Me button</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="tutors" class="doc-section">
+        <h2><span class="step">7</span> Tutor profiles</h2>
+        <div class="doc-split">
+          <div>
+            <p>Tap a tutor's name to open their profile. It shows:</p>
+            <ul>
+              <li>their initials and name,</li>
+              <li>a short bio, so you know a little about who you'll be working with,</li>
+              <li><strong>Subject Competencies</strong>: every course they're certified to tutor.</li>
+            </ul>
+            <p>Use this to check whether a tutor on shift for one course can also help with another.</p>
+          </div>
+          <figure class="shot phone"><img src="screenshots/tutor-profile.png" alt="Andrew Teh's tutor profile with bio and Subject Competencies from CSC 106 to MTH 243" loading="lazy"><figcaption>Tutor profile</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="ratings" class="doc-section">
+        <h2><span class="step">8</span> Ratings</h2>
+        <p>AEC Connect occasionally asks for quick feedback with a star rating at the bottom of the screen:</p>
+        <ul>
+          <li>Right after you first sign up, it asks how easy sign-up was.</li>
+          <li>Every 10th time you log in, it asks you to rate the app.</li>
+        </ul>
+        <p>Both are optional; you can close the sheet without rating.</p>
+      </section>
+
+      <section id="staff" class="doc-section">
+        <h2><span class="step">9</span> For AEC staff</h2>
+        <p>Accounts with the <strong>receptionist</strong> or <strong>administrator</strong> role see extra tools:</p>
+        <ul>
+          <li><strong>Check-in</strong>: check students in when they arrive for drop-in tutoring. A confirmation appears, for example "Maya Rodriguez checked in to MTH 141".</li>
+          <li><strong>Close or open classes</strong>: close a subject or a single course for the day, then reopen it. Closed courses show <span class="badge warn">Currently Closed</span> to students right away and are left out of tutor suggestions.</li>
+        </ul>
+      </section>
+
+      <section id="video" class="doc-section">
+        <h2><span class="step">10</span> Video walkthrough</h2>
+        <div class="video"><iframe src="https://www.youtube.com/embed/B6IBubaxfTk?rel=0" title="AEC Connect walkthrough video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      </section>
+
+      <section id="faq" class="doc-section">
+        <h2>FAQ and troubleshooting</h2>
+        <details>
+          <summary>The course page lists a tutor, but the card said Unavailable.</summary>
+          <p>The list of courses refreshes periodically, while the course page checks the schedule the moment you open it. Go back and reopen Find Your Course to reload it. The course page is the more up-to-date of the two.</p>
+        </details>
+        <details>
+          <summary>Why didn't I get any related-tutor suggestions?</summary>
+          <p>Only tutors who are on shift right now, in a subject that's open, are considered. Outside AEC hours, or when every related subject is closed, there's nobody to suggest.</p>
+        </details>
+        <details>
+          <summary>I can't sign up with my email.</summary>
+          <p>Use your full URI address ending in <code>@uri.edu</code>, and make sure both password fields match. If you already have an account, tap <strong>Log In</strong> instead, or use <strong>Sign in with URI SSO</strong>.</p>
+        </details>
+        <details>
+          <summary>Where is the AEC?</summary>
+          <p>The Academic Enhancement Center is on the ground floor of the University Library on URI's Kingston campus.</p>
+        </details>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AEC Connect is a student project for CSC 305 at the University of Rhode Island. It is not an official University of Rhode Island app.</p>
+      <p><a href="index.html">Overview</a> · <a href="docs.html">User guide</a> · <a href="app.html">Try the app</a></p>
+    </div>
+  </footer>
+
+  <div class="lightbox" hidden><img alt=""><button class="lightbox-close" aria-label="Close">×</button></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

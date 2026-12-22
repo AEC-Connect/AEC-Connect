@@ -1,5 +1,7 @@
 # AEC Connect
 
+CSC305 Final Project
+
 A new Flutter project.
 
 ## Getting Started
